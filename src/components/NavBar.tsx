@@ -1,12 +1,15 @@
-import { HStack, Image, Text } from "@chakra-ui/react" // 1. Import Image from Chakra
-import React from "react"
-import hero from "../assets/logo.svg"
+import { HStack, Text, Image, Spacer } from "@chakra-ui/react"
+import ColorModeSwitch from "./ColorModeSwitch"
+import logo from "../assets/logo.webp"
 
 const NavBar = () => {
   return (
-    <HStack>
-      <Image src={hero} alt="Logo" boxSize="50px" />
-      <Text>Nav Bar</Text>
+    // HStack aligns items horizontally
+    <HStack padding="20px">
+      <Image src={logo} alt="GameHub logo" boxSize="40px" />
+      <Text>GameHub Logo</Text>
+      <Spacer />
+      <ColorModeSwitch />
     </HStack>
   )
 }

@@ -1,5 +1,6 @@
-import { Grid, GridItem } from "@chakra-ui/react"
+import { Grid, GridItem, Show } from "@chakra-ui/react"
 import NavBar from "./components/NavBar"
+import GameGrid from "./components/GameGrid"
 
 function App() {
   return (
@@ -8,22 +9,17 @@ function App() {
         base: `"nav" "main"`,
         lg: `"nav nav" "aside main"`,
       }}
-      gridTemplateColumns={{
-        base: "1fr",
-        lg: "200px 1fr", // Gives the aside column a fixed width on large screens
-      }}
     >
       <GridItem area="nav">
-        <NavBar></NavBar>
+        <NavBar />
       </GridItem>
 
-      {/* Hide on base screens, show as a block on lg screens */}
-      <GridItem area="aside" bg="gold" display={{ base: "none", lg: "block" }}>
-        aside
-      </GridItem>
+      <Show above="lg">
+        <GridItem area="aside">Aside</GridItem>
+      </Show>
 
-      <GridItem area="main" bg="blue">
-        main
+      <GridItem area="main">
+        <GameGrid />
       </GridItem>
     </Grid>
   )
