@@ -2,10 +2,15 @@ import { SimpleGrid, Text } from "@chakra-ui/react"
 import useGames from "../hooks/useGames"
 import GameCard from "./GameCard"
 import GameCardSkeleton from "./GameCardSkeleton"
+import GameCardContainer from "./GameCardContainer"
+import type { GameQuery } from "../App"
 
-const GameGrid = () => {
-  // Grab our new isLoading variable!
-  const { games, error, isLoading } = useGames()
+interface Props {
+  gameQuery: GameQuery
+}
+
+const GameGrid = ({ gameQuery }: Props) => {
+  const { data: games, error, isLoading } = useGames(gameQuery)
 
   // Create a fake array of numbers to loop over
   const skeletons = [1, 2, 3, 4, 5, 6]
@@ -21,11 +26,18 @@ const GameGrid = () => {
       >
         {/* If we are loading, map over the dummy array and draw Skeletons! */}
         {isLoading &&
-          skeletons.map((skeleton) => <GameCardSkeleton key={skeleton} />)}
+          skeletons.map((skeleton) => (
+            <GameCardContainer>
+              <GameCardSkeleton key={skeleton} />
+            </GameCardContainer>
+          ))}
 
         {/* Once loading is done, draw the real cards! */}
         {games.map((game) => (
-          <GameCard key={game.id} game={game} />
+          <GameCardContainer>
+            {" "}
+            <GameCard key={game.id} game={game} />
+          </GameCardContainer>
         ))}
       </SimpleGrid>
     </>

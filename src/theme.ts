@@ -1,12 +1,26 @@
 import { extendTheme, type ThemeConfig } from "@chakra-ui/react"
 
-// 1. Add your color mode config
 const config: ThemeConfig = {
-  initialColorMode: "dark", // Starts the app in dark mode
+  initialColorMode: "dark",
   useSystemColorMode: false,
 }
 
-// 2. Extend the theme
-const theme = extendTheme({ config })
+const theme = extendTheme({
+  config,
+  colors: {
+    gray: {
+      50: "#f9f9f9",
+      100: "#ededed",
+      200: "#d3d3d3",
+      300: "#b3b3b3",
+      400: "#a0a0a0",
+      500: "#898989",
+      600: "#6c6c6c",
+      700: "#202020",
+      800: "#121212", // Very dark gray for cards
+      900: "#111", // Almost black for the background
+    },
+  },
+})
 
 export default theme

@@ -1,6 +1,5 @@
 import { HStack, Icon } from "@chakra-ui/react"
-import type { Platform } from "../hooks/useGames"
-// Import the icons we want to use!
+import type { Platform } from "../hooks/usePlatforms"
 import {
   FaWindows,
   FaPlaystation,
